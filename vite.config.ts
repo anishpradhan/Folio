@@ -4,10 +4,14 @@ import tailwindcss from '@tailwindcss/vite';
 import { linkImport } from './server/linkProxy';
 
 /**
- * The AI backend (FastAPI, backend/) listens on 127.0.0.1 only; browsers — including other devices on
- * the LAN — reach it through this same-origin proxy, so it never needs its own open port or CORS.
+ * The browser calls the same-origin /api/ai path; Vite proxies it to the remote FastAPI backend.
  */
-const aiBackend = { '/api/ai': { target: process.env.FOLIO_AI_URL ?? 'http://127.0.0.1:8765', changeOrigin: false } };
+const aiBackend = {
+  '/api/ai': {
+    target: process.env.FOLIO_AI_URL ?? 'http://127.0.0.1:8765',
+    changeOrigin: true,
+  },
+};
 
 export default defineConfig({
   plugins: [react(), tailwindcss(), linkImport()],
