@@ -27,30 +27,6 @@ export class ProxyError extends Error {
   }
 }
 
-const ARXIV_ABSTRACT = /^\/abs\/(.+)\/?$/i;
-const ARXIV_LEGACY_ID = /^[a-z-]+(?:\.[a-z]{2})?\/\d{7}(?:v\d+)?$/i;
-const ARXIV_MODERN_ID = /^\d{4}\.\d{4,5}(?:v\d+)?$/i;
-
-/** Resolve arXiv landing pages to a stable PDF endpoint before fetching. */
-export function resolveImportUrl(raw: string): URL {
-  let url: URL;
-  try {
-    url = new URL(raw);
-  } catch {
-    throw new ProxyError(400, 'That doesn’t look like a web link.');
-  }
-
-  const host = url.hostname.toLowerCase().replace(/^www\./, '');
-  if (host === 'arxiv.org' || host === 'export.arxiv.org') {
-    const match = url.pathname.match(ARXIV_ABSTRACT);
-    const id = match?.[1]?.replace(/\/$/, '');
-    if (id && (ARXIV_MODERN_ID.test(id) || ARXIV_LEGACY_ID.test(id))) {
-      return new URL(`https://arxiv.org/pdf/${ARXIV_MODERN_ID.test(id) ? `${id}.pdf` : id}`);
-    }
-  }
-  return url;
-}
-
 /** True for addresses on the public internet (not this machine, the LAN, link-local, …). */
 export function isPublicAddress(ip: string): boolean {
   const mapped = ip.match(/^::ffff:(\d+\.\d+\.\d+\.\d+)$/i);
@@ -200,7 +176,7 @@ export class CookieJar {
 export async function openUpstream(target: string, allowPrivate: boolean, signal: AbortSignal): Promise<{ res: IncomingMessage; url: URL }> {
   let url: URL;
   try {
-    url = resolveImportUrl(target);
+    url = new URL(target);
   } catch {
     throw new ProxyError(400, 'That doesn’t look like a web link.');
   }
