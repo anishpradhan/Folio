@@ -1,0 +1,8 @@
+{
+  "rewrites": [
+    {
+      "source": "/api/ai/:path*",
+      "destination": "https://folio.anish-pradhan.com.np/api/ai/:path*"
+    }
+  ]
+}
