@@ -169,6 +169,7 @@ async function download(url: string, onProgress: (loaded: number, total: number)
     res = await fetch(`/api/fetch?url=${encodeURIComponent(url)}`, { signal, cache: 'no-store' });
   } catch (e) {
     if (isAbort(e)) throw e;
+    throw new LinkError('Folio couldn’t reach the download server. Redeploy the app with the /api/fetch serverless function.');
   }
   if (res?.headers.get('X-Folio-Proxy')) {
     if (!res.ok) {
@@ -184,15 +185,7 @@ async function download(url: string, onProgress: (loaded: number, total: number)
       fileName: name ? decodeURIComponent(name) : null,
     };
   }
-  // No proxy here (static hosting): try the browser directly.
-  try {
-    res = await fetch(url, { signal, credentials: 'omit', redirect: 'follow' });
-  } catch (e) {
-    if (isAbort(e)) throw e;
-    throw new LinkError('This site doesn’t allow downloads from other web pages. Run Folio with its own server (npm run dev or npm run preview) to add books from any link.');
-  }
-  if (!res.ok) throw new LinkError(`The site answered with an error (${res.status}).`);
-  return { bytes: await readBody(res, onProgress), type: res.headers.get('Content-Type') ?? '', finalUrl: res.url || url, fileName: null };
+  throw new LinkError('Folio couldn’t reach the download server. Redeploy the app with the /api/fetch serverless function.');
 }
 
 function fileNameFor(got: Downloaded, format: DocFormat): string {

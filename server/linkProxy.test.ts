@@ -1,5 +1,16 @@
 import { describe, expect, it } from 'vitest';
-import { dispositionName, isPublicAddress, openUpstream, ProxyError } from './linkProxy';
+import { dispositionName, isPublicAddress, openUpstream, ProxyError, resolveImportUrl } from './linkProxy';
+
+describe('resolveImportUrl', () => {
+  it('resolves arXiv abstract links to PDFs', () => {
+    expect(resolveImportUrl('https://arxiv.org/abs/2106.09685').href).toBe('https://arxiv.org/pdf/2106.09685.pdf');
+    expect(resolveImportUrl('https://www.arxiv.org/abs/hep-th/9901001').href).toBe('https://arxiv.org/pdf/hep-th/9901001');
+  });
+
+  it('leaves direct links unchanged', () => {
+    expect(resolveImportUrl('https://example.org/paper.pdf').href).toBe('https://example.org/paper.pdf');
+  });
+});
 
 describe('isPublicAddress', () => {
   it('refuses this machine, the LAN and special ranges', () => {

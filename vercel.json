@@ -1,8 +1,22 @@
 {
+  "functions": {
+    "api/fetch.ts": {
+      "memory": 1024,
+      "maxDuration": 60
+    }
+  },
   "rewrites": [
+    {
+      "source": "/api/fetch",
+      "destination": "/api/fetch"
+    },
     {
       "source": "/api/ai/:path*",
       "destination": "https://folio.anish-pradhan.com.np/api/ai/:path*"
+    },
+    {
+      "source": "/((?!api/|.*\\..*).*)",
+      "destination": "/index.html"
     }
   ]
 }
