@@ -4,7 +4,7 @@ import {
   openUpstream,
   ProxyError,
   resolveImportUrl,
-} from '../server/linkProxy';
+} from '../server/linkProxy.js';
 
 const DEFAULT_MAX_BYTES = 50 * 1024 * 1024;
 const MAX_ALLOWED_BYTES = 600 * 1024 * 1024;
