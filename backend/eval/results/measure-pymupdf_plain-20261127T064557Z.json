@@ -1,0 +1,33 @@
+{
+  "name": "pymupdf-plain",
+  "env": [
+    "PARSER=pymupdf",
+    "PYMUPDF_LAYOUT=false"
+  ],
+  "startup_s": 6.3,
+  "idle_mb": 172,
+  "idle_private_mb": 374,
+  "parser": "pymupdf-plain",
+  "answerable_s": 21.0,
+  "ready_s": 21.0,
+  "passages": 38,
+  "after_prepare_mb": 503,
+  "after_prepare_private_mb": 966,
+  "eval": "Evidence not found in any passage, counted as misses: parsing-vs-berkeley\n\nattention: 34 questions \u00b7 parser pymupdf-plain \u00b7 38 passages \u00b7 embedding BAAI/bge-small-en-v1.5 \u00b7 reranker Xenova/ms-marco-MiniLM-L-6-v2\n\n| config | hit@1 | hit@3 | hit@5 | hit@8 | mrr@8 | paraphrase hit@3 | lexical hit@3 | median ms |\n| --- | --- | --- | --- | --- | --- | --- | --- | --- |\n| dense | 0.676 | 0.824 | 0.853 | 0.882 | 0.755 | 0.810 | 0.846 | 51 |\n| bm25 | 0.765 | 0.912 | 0.912 | 0.941 | 0.828 | 0.952 | 0.846 | 28 |\n| hybrid | 0.824 | 0.912 | 0.941 | 0.941 | 0.874 | 0.952 | 0.846 | 52 |\n\nQuestions not answered in the top 3 (rank, or \u2013 if not in the top k):\n  dense          decoder-mask(5), beam(\u2013), checkpoints(8), parsing-vs-berkeley(\u2013), future-work(\u2013), who-scaled(\u2013)\n  bm25           num-heads(6), decoder-mask(\u2013), parsing-vs-berkeley(\u2013)\n  hybrid         decoder-mask(\u2013), parsing-vs-berkeley(\u2013), who-scaled(5)\n\nSaved eval\\results\\attention-20261127T064557Z.json",
+  "peak_mb": {
+    "start-up": 172,
+    "prepare": 503,
+    "search": 506
+  },
+  "peak_private_mb": {
+    "start-up": 374,
+    "prepare": 966,
+    "search": 998
+  },
+  "peak_wset_mb": {
+    "start-up": 172,
+    "prepare": 504,
+    "search": 506
+  },
+  "final_mb": 480
+}

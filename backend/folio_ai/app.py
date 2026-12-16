@@ -510,6 +510,6 @@ def create_app(settings: Settings | None = None, *, parser: Parser | None = None
             sv.close()
             db.engine.dispose()
 
-    app = FastAPI(title="Folio AI", version="0.1.0", lifespan=lifespan)
+    app = FastAPI(title="Folio AI", version="0.1.0", lifespan=lifespan, debug=settings.DEBUG)
     app.include_router(build_router(lambda request: request.app.state.rt))
     return app

@@ -5,11 +5,13 @@ name: folio-ai
 services:
   postgres:
     image: postgres:17-alpine
+    env_file:
+      - .env.dev
     restart: unless-stopped
-    environment:
-      POSTGRES_USER: ${POSTGRES_USER:-folio}
-      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?set POSTGRES_PASSWORD in backend/.env}
-      POSTGRES_DB: ${POSTGRES_DB:-folio_ai}
+    # environment:
+    #   POSTGRES_USER: ${POSTGRES_USER:-folio}
+    #   POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?set POSTGRES_PASSWORD in backend/.env.dev}
+    #   POSTGRES_DB: ${POSTGRES_DB:-folio_ai}
     ports:
       # Loopback only: the database is never reachable from the LAN.
       - "127.0.0.1:${POSTGRES_PORT:-5432}:5432"

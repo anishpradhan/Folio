@@ -42,7 +42,8 @@ class VectorStore:
             self.client = client
         elif settings.qdrant_url:
             key = settings.qdrant_api_key.get_secret_value() if settings.qdrant_api_key else None
-            self.client = QdrantClient(url=settings.qdrant_url, api_key=key)
+            port = settings.qdrant_port if settings.qdrant_port else None
+            self.client = QdrantClient(url=settings.qdrant_url, api_key=key, port=port)
         else:
             self.client = QdrantClient(path=str(settings.qdrant_path))
         # One collection per embedding model: vectors from different models must never be compared.

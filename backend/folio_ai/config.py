@@ -1,7 +1,7 @@
 """Backend settings, read from environment variables and `backend/.env`. Keys never leave this process."""
 
 from __future__ import annotations
-
+import os
 from functools import lru_cache
 from pathlib import Path
 from typing import Literal
@@ -10,9 +10,11 @@ from pydantic import SecretStr
 from pydantic_settings import BaseSettings, SettingsConfigDict
 
 BACKEND_DIR = Path(__file__).resolve().parent.parent
-
+ENV = os.getenv("ENVIRONMENT", "dev")  # "production" or "development"
 
 class Settings(BaseSettings):
+    ENV: str = ENV
+    DEBUG: bool = False
     model_config = SettingsConfigDict(env_file=BACKEND_DIR / ".env", env_file_encoding="utf-8", extra="ignore")
 
     host: str = "127.0.0.1"
@@ -44,6 +46,7 @@ class Settings(BaseSettings):
 
     # Embedded Qdrant (on-disk) by default; set QDRANT_URL to use a Qdrant server instead.
     qdrant_url: str | None = None
+    qdrant_port: int = 6333
     qdrant_api_key: SecretStr | None = None
 
     # Embeddings: "auto" uses OpenAI when a key is configured, otherwise the local model.

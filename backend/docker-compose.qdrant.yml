@@ -1,0 +1,25 @@
+services:
+  qdrant:
+    image: qdrant/qdrant:latest
+    container_name: qdrant
+    restart: unless-stopped
+
+    ports:
+      - "6333:6333"
+      - "6334:6334"
+    environment:
+      - QDRANT__SERVICE__API_KEY=sk_live_L7CG3fOTq5ZzwmIU8IFXTwak4bjOlacc4UUi9_LFtSw
+    volumes:
+      - qdrant_data:/qdrant/storage
+
+  cloudflared:
+    image: cloudflare/cloudflared:latest
+    container_name: cloudflared
+    restart: unless-stopped
+    command: tunnel --no-autoupdate run --token eyJhIjoiY2QxZDhmODZmM2E2NGE2NWY2OThhNWU3NWRmNWU3OTciLCJ0IjoiYzM4Y2IzMDctNDI5NC00NzMzLTkwNjUtNWMyNDhjZmMyODc0IiwicyI6IlkySTNPVGN6WVdVdE0yRTBNeTAwTkRReUxUbGtOR0V0TmpjME16TmhaamcwTVRJdyJ9
+    depends_on:
+      - qdrant
+      
+volumes:
+  qdrant_data:
+
