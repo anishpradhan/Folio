@@ -169,13 +169,13 @@ async function download(url: string, onProgress: (loaded: number, total: number)
     res = await fetch(`/api/fetch?url=${encodeURIComponent(url)}`, { signal, cache: 'no-store' });
   } catch (e) {
     if (isAbort(e)) throw e;
-    throw new LinkError('Folio couldn’t reach the download server. Redeploy the app with the /api/fetch serverless function.');
+    throw new LinkError('The /api/fetch request could not connect. Check the deployment URL and Vercel function logs.');
+  }
+  if (!res.ok) {
+    const body = (await res.json().catch(() => null)) as { error?: string } | null;
+    throw new LinkError(body?.error ?? `The download endpoint returned an error (${res.status}). Check the Vercel function logs.`);
   }
   if (res?.headers.get('X-Folio-Proxy')) {
-    if (!res.ok) {
-      const body = (await res.json().catch(() => null)) as { error?: string } | null;
-      throw new LinkError(body?.error ?? `The download failed (${res.status}).`);
-    }
     const name = res.headers.get('X-Filename');
     const final = res.headers.get('X-Final-Url');
     return {
@@ -185,7 +185,7 @@ async function download(url: string, onProgress: (loaded: number, total: number)
       fileName: name ? decodeURIComponent(name) : null,
     };
   }
-  throw new LinkError('Folio couldn’t reach the download server. Redeploy the app with the /api/fetch serverless function.');
+  throw new LinkError(`The download endpoint returned an unexpected response (${res.status}). Check that the latest /api/fetch function is deployed.`);
 }
 
 function fileNameFor(got: Downloaded, format: DocFormat): string {
